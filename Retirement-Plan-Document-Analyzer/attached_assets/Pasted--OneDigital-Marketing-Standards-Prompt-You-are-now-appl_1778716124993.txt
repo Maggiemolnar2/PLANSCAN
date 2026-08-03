@@ -1,0 +1,214 @@
+# OneDigital Marketing Standards Prompt
+
+You are now applying the OneDigital brand styling to the prototype you built earlier. **Do not change the screens, flows, components, mock data, or any structural decisions.** Restyle only. If you find yourself wanting to restructure something to better fit the brand, stop and ask first.
+
+This is **not** the OneDigital marketing website. This is an internal business tool that uses the same design system. Apply the design tokens (colors, typography, spacing, buttons, interactions) but keep the layout patterns appropriate for a utility app — tables, forms, filters, dashboards, detail views. Do not introduce marketing-page patterns (hero sections, bento boxes, photography) unless they were already in the prototype.
+
+### Color System
+
+Define the following as CSS variables in `globals.css` and as theme tokens in `tailwind.config.ts`. Use the exact hex values.
+
+**Blues (primary brand family — default for primary actions, links, and the main color anchor)**
+
+| Token | Hex |
+| --- | --- |
+| `blue-lightest` | `#1EA4CD` |
+| `blue-light` | `#0D7AA5` |
+| `blue-medium` | `#0F5274` |
+| `blue-dark` | `#00344F` |
+| `blue-deep` | `#001E2E` |
+
+**Greens, Yellows, Oranges (categorical accents — used to differentiate content types or sections)**
+
+| Token | Hex | Token | Hex | Token | Hex |
+| --- | --- | --- | --- | --- | --- |
+| `green-lightest` | `#8FC224` | `yellow-lightest` | `#FFC300` | `orange-lightest` | `#FE7B15` |
+| `green-dark` | `#134C00` | `yellow-dark` | `#7D4700` | `orange-dark` | `#792400` |
+| `green-deep` | `#061E16` | `yellow-deep` | `#251500` | `orange-deep` | `#350B00` |
+
+**Neutrals**
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `off-white` | `#F9F9F7` | **Primary page background** |
+| `warm-white` | `#EDEBE8` | Secondary surfaces, alt rows, hovered backgrounds |
+| `muted-neutral` | `#686764` | Secondary text, captions, helper text |
+| `dark-neutral` | `#353431` | Primary body text, headlines |
+
+**Color usage rules:**
+
+- Page background defaults to `off-white` (`#F9F9F7`). Do not use pure white (`#FFFFFF`).
+- Body text defaults to `dark-neutral` (`#353431`). Do not use pure black.
+- Primary actions, navigation, and key interactive elements use the **Blue** family. `blue-dark` (`#00344F`) is the safe anchor for primary buttons and active states.
+- Use **Green / Yellow / Orange / Gray** only as **categorical accents** to differentiate sections, content types, or status states. Do not use them as primary colors.
+- If your app has categorized content (e.g., status tags, content types, section headers), you can borrow OneDigital's category mapping:
+    - Blue: articles, announcements, media
+    - Green: events, webinars
+    - Yellow: video, podcast
+    - Orange: locations, resources, case studies
+    - Gray: people / profiles
+- **Do not invent new colors.** If you need a shade that doesn't exist in the palette above, use the closest token and explain why.
+
+### Typography
+
+**Two font families. Use them as specified.**
+
+| Font | Where to use | Weights |
+| --- | --- | --- |
+| **Avenir Next** | All body copy, all interactive text (buttons, links, inputs), navigation, table content, form labels, captions, smaller headings (H4-H6) | Regular (400), SemiBold (600) |
+| **Reckless Neue** | Major headlines (H1-H3) only. Use sparingly and purposefully — to anchor a page or call attention to a key stat or quote. | Medium (500), SemiBold (600) |
+
+**Font loading:**
+
+- Try loading Avenir Next and Reckless Neue from the template's existing font setup first
+- If unavailable in the Replit environment, use these fallback stacks (still legible, still on-brand in spirit):
+    - Avenir Next fallback: `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+    - Reckless Neue fallback: `"Source Serif Pro", "Source Serif 4", Georgia, "Times New Roman", serif`
+- Define these in `tailwind.config.ts` as `font-sans` and `font-serif`
+
+**Type scale (use as the default — adjust only if a component specifically calls for it):**
+
+| Element | Font | Size | Weight |
+| --- | --- | --- | --- |
+| H1 (page title) | Reckless Neue | 40-48px | SemiBold |
+| H2 (section header) | Reckless Neue | 28-32px | SemiBold |
+| H3 (subsection) | Reckless Neue or Avenir Next | 20-24px | SemiBold |
+| H4 / table headers | Avenir Next | 16-18px | SemiBold |
+| Body | Avenir Next | 16px | Regular |
+| Small / captions | Avenir Next | 13-14px | Regular |
+| Eyebrow labels | Avenir Next | 12px uppercase, tracked | SemiBold |
+
+**Typography rules:**
+
+- Limit headlines to 2-3 lines maximum; truncate if longer
+- Use only **two weights** in any given element area — Regular and SemiBold are the defaults
+- Body line-height: ~1.5; headline line-height: ~1.2
+- **Eyebrow labels** (small uppercase text above a heading) use Avenir Next, all caps, with letter-spacing for the labeled-section pattern seen across the brand
+
+### Spacing
+
+- **8px spacing system.** Every spacing value should be a multiple of 8 (`8, 16, 24, 32, 40, 48, 64, 80, 120`). Use Tailwind's default scale — it already follows this.
+- **Section margins:** 120px above/below major sections on desktop, 64px on mobile
+- **Component padding:** consistent internal padding within cards, forms, and containers — typically 24-32px
+- **Form fields:** 8px gap between label and input, 16-24px gap between adjacent fields
+
+### Buttons (Tiered System — Use All Three)
+
+OneDigital uses a three-tier button system. Implement all three in `/components/ui/button.tsx`:
+
+**Primary** — for the most important action on a screen (submit, save, confirm)
+
+- Background: `blue-dark` (`#00344F`)
+- Text: `off-white`
+- Hover: shifts to `blue-deep` (`#001E2E`)
+- Use **at most one** primary button per screen / section
+
+**Secondary** — for important but non-primary actions (alternative paths, key next steps)
+
+- Background: transparent
+- Border: 1.5px `blue-dark`
+- Text: `blue-dark`
+- Hover: background fills with `blue-dark`, text becomes `off-white`
+
+**Tertiary** — for low-stakes navigation actions ("Learn More", "View All", "Read More", "View Details")
+
+- No background, no border
+- Text: `blue-dark` with arrow icon
+- Hover: arrow animates / text underlines
+
+**Layout rule when buttons are side-by-side:** primary or secondary on the **left**, tertiary on the **right**. The more important action sits closer to the natural reading anchor.
+
+### Cards & Interaction Patterns
+
+For any card-style component (list item, dashboard tile, content preview):
+
+- **Default state:** `off-white` background OR very light `warm-white`, with a subtle dropshadow (Tailwind `shadow-sm`)
+- **Hover state:** background transitions to the darkest variant of its category color
+    - Default (no category): `blue-deep` (`#001E2E`)
+    - If the card represents a categorized item: use the `deep` variant of that category
+    - Text inside the card transitions to `off-white` on hover for contrast
+- **Hover transition:** smooth, 200-300ms ease — use Tailwind's `transition-colors duration-200`
+- **Arrow buttons / chevrons** on cards: animate to a fully-rounded circular button on hover
+- **Mobile:** show the hover state as the default state on mobile, so a single tap navigates — don't require hover-then-tap
+
+### Iconography
+
+- Use **Material Symbols (Rounded)** at weight 400, filled variant by default
+    - Import from `react-icons/md` or install `@material-symbols/svg-400`
+    - Use the rounded variant, not sharp or outlined
+- **Icon size should match the font size next to it** — never have icons that visually dwarf or get dwarfed by their label
+- Use the outlined version only when the filled version lacks clarity (rare exception)
+
+### Content Rules
+
+**Text case:**
+
+- **Title Case** for short headlines, tabs, button labels (1-4 words): "Stay Competitive", "View All", "Add Client"
+- **Sentence case** for headlines that read as a full sentence — and include a period at the end: "We empower businesses & individuals with tailored solutions & expert guidance."
+- This rule applies to copy you generate as part of the styling pass. If the PRD specified exact copy, do not change it.
+
+**Eyebrow labels:**
+
+- Above many section headings, OneDigital uses a small uppercase label (e.g., `OUR SERVICES`, `WORKPLACE SOLUTIONS`, `EYEBROW`)
+- Use the eyebrow label pattern for sections that benefit from a category indicator
+- Style: Avenir Next, 12px, uppercase, letter-spacing ~0.05em, color `muted-neutral` or category color
+
+**Brevity:**
+
+- No paragraph longer than 3-4 sentences
+- Use bullets, accordions, or short labeled sections to break up information
+- If a screen has more than 150 words in one content area, consider whether some can move into a collapsed section, a tooltip, or a separate view
+
+### Forms
+
+- Labels **above** inputs, never inside or beside
+- Required fields marked with  after the label
+- Input styling: light border (`muted-neutral` at low opacity), generous padding (~12px vertical), focus state with `blue-dark` border
+- Helper / validation text below the input in small Avenir Next, `muted-neutral` for helper, `orange-dark` for errors
+- Group related fields with clear spacing and visual chunks
+- Privacy notice text (when applicable) in small Avenir Next, `muted-neutral`, below the submit button
+
+### Dark Mode Moments (Optional, Sparingly)
+
+If your app has a screen or section that benefits from emphasis — a key stat, a confirmation moment, a "results" view, an executive summary — you may use a single dark-mode component on that screen:
+
+- Background: `blue-deep` (`#001E2E`) or `dark-neutral` (`#353431`)
+- Text: `off-white`
+- Use a gentle fade at the top and bottom edges so it blends with the surrounding `off-white` sections — no harsh hard edges
+- **Maximum 1-2 dark-mode moments per screen.** If you find yourself using more, the emphasis stops working.
+
+### What NOT to Do
+
+- ❌ Do not introduce colors outside the palette above (no purple, no red, no pink, no new blues)
+- ❌ Do not use pure white (`#FFFFFF`) — always `off-white`
+- ❌ Do not use pure black — always `dark-neutral`
+- ❌ Do not use gradients (other than the optional gentle fade on dark-mode sections)
+- ❌ Do not switch fonts to anything outside Avenir Next / Reckless Neue (or their fallbacks)
+- ❌ Do not add more than two type weights in any given area
+- ❌ Do not place text on top of photos — put attention-grabbing copy in titles instead
+- ❌ Do not use stock-photo placeholder images that look generic — leave a labeled empty container (`{/* IMAGE PLACEHOLDER */}`) if you need an image and don't have one
+- ❌ Do not add marketing-page components (hero carousels, bento boxes, testimonial walls) that weren't in the original prototype
+- ❌ Do not restructure screens. If a structural change would help, ask first.
+- ❌ Do not add decorative AI-slop elements: gradient accent lines under headers, colored stripe headers/footers, glassy backdrop blurs, neon glow shadows, animated decorative shapes
+
+### Build Approach
+
+1. Read this entire prompt before making any changes
+2. Confirm back to me:
+    - The current state of the prototype (which screens exist, what's already styled)
+    - A list of changes you plan to apply, grouped by category: color tokens, typography, spacing, buttons, cards, forms, content
+    - Any places where the existing prototype conflicts with this brand guide and how you propose to resolve them
+3. Apply changes in this order:
+    - First: set up tokens (Tailwind config, CSS variables, font loading)
+    - Then: apply token-level changes across the app (colors, fonts, spacing)
+    - Then: restyle buttons (primary / secondary / tertiary)
+    - Then: restyle cards and interactions
+    - Then: restyle forms
+    - Finally: apply text case rules and content polish
+4. After each phase, summarize what changed and wait for me to confirm before continuing
+
+### When in Doubt
+
+- Default to the most conservative choice from this guide. Less, simpler, more restrained.
+- Ask one specific question rather than guessing
+- If you make an assumption, mark it inline with `// BRAND ASSUMPTION:` so I can find every one of them later

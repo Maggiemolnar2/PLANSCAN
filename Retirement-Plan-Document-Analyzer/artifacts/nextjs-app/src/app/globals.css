@@ -1,0 +1,119 @@
+/* Global styles + OneDigital brand tokens (colors, fonts, base typography).
+   This file is the single source of truth for brand styling. */
+
+@import "tailwindcss";
+
+@theme inline {
+  /* Color tokens — Blues (primary brand family) */
+  --color-blue-lightest: #1ea4cd;
+  --color-blue-light: #0d7aa5;
+  --color-blue-medium: #0f5274;
+  --color-blue-dark: #00344f;
+  --color-blue-deep: #001e2e;
+
+  /* Categorical accents — Greens */
+  --color-green-lightest: #8fc224;
+  --color-green-dark: #134c00;
+  --color-green-deep: #061e16;
+
+  /* Categorical accents — Yellows */
+  --color-yellow-lightest: #ffc300;
+  --color-yellow-dark: #7d4700;
+  --color-yellow-deep: #251500;
+
+  /* Categorical accents — Oranges (also used for error text per brand guide) */
+  --color-orange-lightest: #fe7b15;
+  --color-orange-dark: #792400;
+  --color-orange-deep: #350b00;
+
+  /* Neutrals */
+  --color-off-white: #f9f9f7;
+  --color-warm-white: #edebe8;
+  --color-muted-neutral: #686764;
+  --color-dark-neutral: #353431;
+
+  /* Semantic aliases */
+  --color-background: var(--color-off-white);
+  --color-foreground: var(--color-dark-neutral);
+
+  /* Font families — Avenir Next / Reckless Neue with on-brand fallbacks */
+  --font-sans: var(--font-avenir), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-reckless), "Source Serif Pro", "Source Serif 4",
+    Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background: var(--color-off-white);
+  color: var(--color-dark-neutral);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headline defaults — Reckless Neue (serif) for H1/H2/H3 per brand guide. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  color: var(--color-dark-neutral);
+}
+
+p {
+  line-height: 1.5;
+}
+
+/* Eyebrow label utility — small uppercase tracked label above section headings. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-neutral);
+}
+
+/* Material Symbols Rounded base styling. Font is loaded via the stylesheet
+   <link> in layout.tsx. */
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Print (Download PDF) ────────────────────────────────────────────────────
+   When printing the Client Review page, hide all app chrome and show only the
+   branded one-pager (.print-document). The browser's "Save as PDF" then yields
+   a clean, branded PDF of just the client deliverable. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-document,
+  .print-document * {
+    visibility: visible;
+  }
+  .print-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
